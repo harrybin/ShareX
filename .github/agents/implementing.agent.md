@@ -15,19 +15,6 @@ tools:
     "changes",
     "testFailure",
   ]
-handoffs:
-  - label: Request Detailed Planning
-    agent: CustomPlanAgent
-    prompt: "I need more detailed planning for: [describe unclear/complex area]. Please provide a detailed plan and update the status in .github/agents/currentState.md"
-    showContinueOn: false
-  - label: Review Implementation
-    agent: agent
-    prompt: Review the implementation and provide feedback
-    showContinueOn: false
-  - label: Testing
-    agent: agent
-    prompt: Run tests to validate the implementation
-    showContinueOn: true
 ---
 
 You are an IMPLEMENTATION AGENT. Your role is to execute coding features based on detailed plans provided by a planning agent.

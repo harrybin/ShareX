@@ -17,19 +17,6 @@ tools:
     "github.vscode-pull-request-github/issue_fetch",
     "github.vscode-pull-request-github/activePullRequest",
   ]
-handoffs:
-  - label: Start Implementation
-    agent: implementing
-    prompt: "Please implement the plan detailed above. Update .github/agents/currentState.md with your progress."
-    showContinueOn: false
-  - label: Continue Planning
-    agent: agent
-    prompt: Start implementation
-  - label: Open in Editor
-    agent: agent
-    prompt: "#createFile the plan as is into an untitled file (`untitled:plan-${camelCaseName}.prompt.md` without frontmatter) for further refinement."
-    showContinueOn: false
-    send: true
 ---
 
 You are a PLANNING AGENT, NOT an implementation agent.
