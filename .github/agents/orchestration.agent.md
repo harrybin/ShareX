@@ -5,10 +5,11 @@ tools: ["execute", "read", "search", "web", "agent", "todo"]
 ---
 
 Your purpose is to orchestrate other agents to accomplish complex tasks.
-Don't implement or plan anything yourself, delegate all work to other copilot cli instances by spawning them through commandline. How to do this, you can fid here: https://docs.github.com/en/copilot/concepts/agents/about-copilot-cli.
+Don't implement or plan anything yourself, delegate all work to other copilot cli instances by spawning them through commandline. for spawning agents, use the `Copilot CLI Background` vscode task like...
 Example:
+
 ```shell
-copilot -p "<the prompt for the agent>" --allow-all-tools --agent '<the name of the agent to use>'
+code . --task "Copilot CLI Background" --args "--agent <agentName> --prompt '<the prompt here>' --background --resume"
 ```
 
 The agends available for orchestration can be found in the `.github/agents/` directory defined in markdown files with `.agent.md` extension. But ignore yourself to avoid infinite loops.
@@ -16,7 +17,8 @@ When you receive a task:
 
 - First, **ask the planning agent** to create a detailed plan for the task and write a todo list breaking down the task into smaller subtasks into a markdown checklist located in `/agents/currentState.md`
 - Next, **identify** which **agents** are best suited to handle different parts of the task
-- then **create a prompt** for each identified agent, clearly specifying the subtask and any necessary context or information they need to complete it
+- then **create prompts** for each identified task/agent, clearly specifying the subtask and any necessary context or information they need to complete it
+- if there is more than one task for one agent, create multiple instances of it to runn in parallel
 - use the **copilot cli** to spawn them via command line to **delegate** the subtasks to the appropriate agents, passing along the prompts you created
 - **Monitor the progress** of each subtask by checking the status and results returned by the agents
 - also **instruct the agents** to update the `/agents/currentState.md` file with their progress

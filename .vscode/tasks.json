@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Copilot CLI Background",
+            "type": "shell",
+            "command": "copilot",
+            "args": [
+                "${input:copilotArgs}"
+            ],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "copilotArgs",
+            "type": "promptString",
+            "description": "Enter arguments for copilot CLI"
+        }
+    ]
+}
